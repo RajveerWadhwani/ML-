@@ -1,0 +1,186 @@
+Machine Learning -> ML is a subset of AI that enable computer to learns pattern and improve their performance on a task automatically from data
+
+Types of ML:
+1.Supervised Learning -> It is a type of machine learning in which a model learns from a label data. The goal is to find the pattern or relationship between input and output so it can predict the output for new unseen data.
+2.Unsupervised Learning -> It is a type of machine learning in which a model didn't get label data for training. The goal is to find the similarity between the data or find the hidden patterns of the data.
+3.Reinforcement Learning -> It is a type of machine learning in which an agent learns how to make decisions by interacting with an environment and receiving rewards or penalties for its actions. The goal is to maximizes the total reward.
+4.Semisupervised Learning -> It is a type of machine learning in which a model learns from both label and unlabel data. The goal is same as supervised learning.
+
+-Supervised learning can be further devide into two parts:
+1. Classification -> It is a type of machine learning in which model predict categorical output or class label from input data.
+2. Regression -> It is a type of machine learning in which model predict a continuous value from input data.
+
+#Algorithm :-
+
+1. Logistic Regression -> It is a supervised machine learning algorithm used to classify data into categories by predicting the probability that an input belongs to a particular class.
+-It predict a probability belongs between 0 and 1 for it, it uses sigmoide function or sigmoide curve
+Formula of sigmoide function => 1/1+ e^-z  ,where, z= wa+b
+Basically sigmoide function convert linear or continues output into a probability of 0 and 1.
+
+Type of logistic Regression:- 
+a. Binary Logistic Regression -> It is used to classify between two class. Example- spam/not spam, yes/no, 1/0, True/False.
+b. Multiclass Logistic Regression -> It is used to classify between more than two classes. Example- class A/class B/class C.
+
+-Logistic uses log loss as a cost function.
+Formula => -1/n.∑[(y)log(ŷ​)+(1−y)log(1−ŷ​)]
+
+*Cost function => It is mathematical function that tells how wrong the model is predicting compare to actual values.
+Type of cost function:-
+a. Mean squared error(MSE) => finds squared difference between actual and predicted value. Formula- 1/n.∑(y-ŷ)²
+b. Mean Absolute error(MAE) => Uses absolute difference instead of squared distance. Formula- 1/n.∑|y-ŷ|
+c. Root Mean Squared error(RMSE) => square root of MSE, error stays in original unit. Formula- √1/n.∑(y-ŷ)²
+d. Log loss/Binary cross entropy => Measure how far prediction probability is from actual label. Formula- -1/n.∑[(y)log(ŷ​)+(1−y)log(1−ŷ​)]
+e. Categorical cross entropy => it is used when there multiple classes. Formula- -∑(y)log(ŷ)
+
+2. K Nearest Neighbors(KNN) -> It is a supervised machine learning algorithm mainly use for Classification.It predict output of new data point looking the K closest data points in training dataset.
+KNN works on principle 'Nearby points are likely to have same output'.
+KNN usually uses Euclidean distance. Formula => √∑(x-y)².
+KNN creates nonlinear decision boundaries depending on nearby points.
+It only works well on scalar data.
+
+Type of KNN:-
+a. KNN classifier -> it is use to classify a categorical class.Like 1/0 , yes/no.
+b. KNN regression -> it use to predict continuous value using average of neighbors.
+
+Type of Distance:-
+a. Euclidean Distance => It is a straight line between two points. Formula- √∑(x-y)².
+b. Manhattan Distance => It Measures horizontal and vertical distance instead of straight distance. Formula- ∑|x-y|.
+c. Minkowski Distance => General form of euclidean and manhattan distance. Formula- (∑(x-y)^p)^1/q, where p is euclidean distance and q is manhattan distance
+d. Chebyshev Distance => Maximum absolute difference between coordinate. Formula- max(|x-y|).
+e. Cosine Distance => Measures angle between two vectors rather than distance. Formula- A.B/||A|| ||B||.
+f. Hamming distance => Count the number of position where value differ. 
+
+3. Linear Regression -> It is a supervised machine learning algorithm uses to predict continuous numerical values by finding a best straight line relationship between input and output variable.
+It tries to find a line that best fits the data also that minimize the error.
+Main equation, y= mx+b, y- output, m- slope or angle, x- input, b- intercept(x when y is 0).
+It uses MSE as cost funtion.Formula- 1/n.∑(y-ŷ)²
+it adjest m to minimize the error by using gradient descent
+
+Type of Linear Regression:-
+a. Simple Linear regression -> only one input feature.
+b. Multiple Linear regrssion -> Multiplle linear regression.Formula- y= (∑mx)+ b
+
+Predict continuous numerical values using the best-fitting linear relationship between variables.
+
+4. Decision Tree -> It is a supervised machine learning algorithm used for both Classification and regression that make prediction by splitting data into branches based on condition or decision.
+Works like a flow chart. Example- Akinator.
+This algorithm repeatedly ask question about the data and split it into smaller groups until it reach into final decision.
+
+Structure of decision tree:-
+a. Root node => Top most node of the tree represent whole dataset.
+b. Internal node => Nodes lies between root node and final node, it takes data and further split it.
+c. Branch => It connects one node from another, also it represent the outcome of decision.
+d. Leaf node => Final node of the tree, it provind final decision.
+
+Important terms:-
+a. Entropy => Measures impurity or randomness of the data. Formula- -∑(p)log₂(p), where p= probability of class.
+b. Information gain => Measure how much entropy reduces after a split. Formula- Entropy(parent)- Entropy(child)
+c. Gini Index => It also measures the impurity. Formula- 1-∑p²
+d. Pruning => Remove unnecessary branches to remove overfitting.
+e. subtree => smaller tree inside a tree, any node with child nodes form a subtree.
+f. Depth => How long the tree is or number of steps from root node to reach a leaf node. 
+
+Decision Tree select a feature as root node by Measuring its entropy.
+
+5. Random Forest -> It is supervised machine learning ensemble algorithm that combine multiple decision tree to improve accuracy and reduce overfitting.
+It is also used for both classification and regression.
+Randon Forest uses bootstap sampling technique to randomly select samples from training dataset. This create different dataset for different tree.
+For classification, majority vote is used and for regression average prediction is used.
+Where all prediction are combine that process is called as Aggregation process.
+Random Forest is completely based on Bagging Technique.
+
+*Ensemble learning => Technique of combining multiple models. Main Goal is to improve accuracy and reduce error.Random Forest is also a part of it.
+
+*Bagging Technique => Bagging is a further part of ensemble learning technique in which multiple models are trained independently at the same time on different random subset of original data, and thier prediction are combine at the final node.
+
+*OOB => In Bootstap sampling, each tree in trained on random subset. So about 36.8% of data is used to train each individual tree that sample in called as OOB(Out of box) sample.
+*OOB prediction/score => After Training, each tree predict the label for its OOB rows. Final prediction is combine by majority vote or taking average.
+*OOB error => The OOB final prediction campared with actual labels, that error amoung them is called as OOB(out-of-box) error.
+samll OOB error means model generalize well and vice versa.
+
+6. Gradient Boast Machine(GBM) -> It is a machine learning algorithm where many small decision tree are make one after another, and each model tries to correct the mistake of the previous one.
+In GBM trees are made one after another not independently but sequentially.
+instead of making every tree at the same time, it makes tree one by one. So that makes it slower than Random Forest.
+firstly GBM makes prediction, check mistake, correct the mistake, and repeat. until model reach the stop condition.
+Its also can be use for both classification and regression. For classification majority taken and for regression average taken.
+GBM is based on Boasting technique.
+GBM tries to minimize the error using loss function. Example- MSE,MAE.
+GBM uses gradient descent idea for correcting errors.
+
+*Boasting Technique => Boasting is also a further part of ensemble learning technique in which multiple models are train sequentially one after another, and each model tries to improve the error of previous model.
+*Residuals => Its Basically difference between actual value and predicted value(error).
+*Learning rate/Shrinkage => how much correction each tree adds or how much model learn in each step.
+Large learning rate means model learns fast, alow learning rate means model learns slow.
+-XGBoast => XGBoast is advance version of GBM. It also learns from mistakes made by previous models but it is much faster, accurate and reduce overfitting also.
+
+7.Support vector machine(SVM) -> It is the supervised machine learning algorithm that finds the optimul hyperplane which separates different classes by maximizing the margin between the closest data points of the classes.
+closest vectors from the margin are called as Support vector.
+It is also used for both classification and regression.
+SVM creates a boundary to separates the classes. boundaries can be classify differentally in different dimensions, Like for 2D boundary would be a line;For 3D boundary would be a plane; For higher dimensions boundary would be a hyperplane.
+Many lines can separates the data but SVM chooses the best line called Optimal Hyperplane
+SVM tries to maximize the margin(Distance) between boundary and Support vectors.
+SVM can only be perform in linear data.
+If the data is linearly non-separable, SVM firstly map data into higher dimensions so that data can said as linearly separable.For This it uses kernel trick.
+
+*kernel => A kernel is a function that helps SVM separate non-linear data by making it easier to draw a boundary.
+kernel uses feature mapping for transforming data into higher dimensions.
+*Hard Margin => It means no classification mistake allowed. SVM tries separate classes perfectly.
+*Soft Margin => It means some classification mistakes are allowed. SVM don't emphasize to separate all data points.
+*C parameter => It controls how much SVM cares about classification mistakes. Large C means model tries to classify very data point correctly, And small C means tries to maximize margine by ignoring some errors.
+
+8. Polynomial Regression -> It is a regression algorithm that models the relationship between input and output using Polynomial equation instead os straight line.
+It create curve line instead of straight line.
+Degree of the Polynomial equation tells how curve the line wouls made.Example- Degree 1: straight line; Degree 2: Parabolic curve; Degree 3: Non-Flexible curve.
+But It still works like linear regrssion Internally.It just increase the degree of the feature.
+It also uses MSE(Mean squared error) as a cost function like Linear regression:
+It also finds best fit curve that minimize the error.
+
+9. Regularization -=> In machine learning Regularization is the technique used to reduce overfitting and prevent model from being too complex.
+Main purpose of Regularization is to prevent overfitting, reduce complexity, improve generalization.
+Regularization adds penalties to cost function.For L1 penalty = λ∑|w| and for L2 penalty = λ∑w².
+
+Type of Regularization-
+a. Lasso(L1 Regularization) => Lasso stands for Least Absolute Shrinkage and Selection Operator. It is Regularization algorithm which adds as L1 penalty to the loss function to reduce overfitting and remove less important feature by making some weight exactly 0.
+b. Ridge(L2 Regularization) => It is Regularization algorithm which adds as L2 penalty to the loss function to reduce overfitting by shrinking large weights toward smaller values.
+In Lasso and Ridge, Lambda(ʎ) controls how strong the regularization penalty would be, small lambda weak penalty, large lambda strong penalty.
+
+--Unsupervised Learning--
+10. K-Means clustering -> It is a Unsupervised learning algorithm that group data into k clusters by minimizing the distance between data points and their nearest cluster center(centroid).
+Cluster means a group of similar data points.
+In K-Means clustering K represent the number of clusters.
+Center point of the cluster is called as centroid.
+K-Means clustering usually use straight line distance by euclidean distance formula.
+After each iteration model update the centroid by recalculating the mean of all cluster currently assigned to the cluster.
+Point where cluster stop changing significantly is called as convergence.
+At the very beginning cluster are choose randomly.
+
+*WCSS => WCSS stands for Wtihin-Cluster sum of square. It is the total squared distance of all points in a cluster from their centroid. Formula- ∑(x-c)².
+K-Means clustering trieds to minimize the WCSS.
+*Elbow Method => It is technique in K-Means clustering to find the best value of K. It tries different K values in starting and then find WCSS for each K value then select the best K value.
+*Silhouette Score => Measures the clustering quality or measure how well data points are grouped into clusters. Higher score better separation.
+
+11. Overlapping/Soft clustering -> It is an unsupervised learning algorithm where a data point can belongs to multiple cluster at the same time instead of only one cluster.
+It didn't assign the fix cluster to a data point but intead of it, it assign the probability of a data point belongs to a cluster also called as membership value/degree.
+Usually Fuzzy C-Mean algorithm use for it.
+A table that stores membership values of all points for all clusters is called as membership matrix.
+It also uses euclidean distance to find the distance between two points.
+
+*m parameter => controls how soft the cluster is. Example- if m is 1, it behave like K-means clustering, if m>1, some overlapping is allowed.
+
+12. Hierarchical clustering -> It is a unsupervised learning algorithm that builds clusters in a tree-like structure by repeatedly merging or splitting data points based on similarity.
+Hierarchy means arrangement of clusters in level-small cluster inside bigger clusters.
+
+*Dendrogram => A dondrogram is a tree like structure that visually show how clusters are merged or split in Hierarchical clustering based on distance or similarity.
+*Linkage => It is a method use to measure the distance between two clusters.So it decides which class should be merge.Linkage can be further devide into four parts- Single,complete,Average,Ward's Linkage.
+
+Type of Hierarchical clustering:-
+a. Agglomerative Hierarchical clustering => Its also called as Bottom-up clustering. Start with each cluster then merge each cluster step by step. Its merging technique.
+b. Divisive Hierarchical clustering => Its also called as top-down clustering. Starts with all data points in one big cluster and repeatedly splits it. Its splitting technique.
+
+13. PCA -> It is an unsupervised dimensionality reduction technique that converts many correlated features into a smaller number of new features called principal components while preserving most of the important information.
+PCA just tries reduce the features while keeping the important ones.
+New variable created by PCA is called principle components(PCs).
+Before convert it needs standardize data or scaled data.
+principal components are always independent to each other.
+Process of converting real data into PCs is called Projection
+Converting reduced data back to approximate original form is called Reconstruction.
